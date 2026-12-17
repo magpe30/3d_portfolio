@@ -759,6 +759,7 @@ em {
 }
 .hero-object {
   position: absolute;
+  overflow: visible;
   width: min(22cqw, 30.8cqh);
   height: auto;
   transform: translate(-50%, -50%);

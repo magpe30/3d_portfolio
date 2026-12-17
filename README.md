@@ -54,6 +54,13 @@ offscreen and in hidden tabs.
 Pixel density is capped at 1.5, and SVG versions remain available during loading,
 when WebGL is unavailable, after context loss, and for reduced motion.
 
+During December each year, steady multicolored Christmas lights wrap the glass
+code symbols. The cords and bulbs follow the 3D artwork and its fragments;
+the SVG fallback includes matching static lights. The visitor's local calendar
+controls the decoration, turning it on December 1 and off January 1, including
+when a tab stays open across midnight. No redeployment is required. Prerendered
+HTML omits seasonal decorations so a December build cannot leave them up all year.
+
 The operating system's reduced-motion preference applies across the page and
 updates live, including the hero objects and ASCII illustrations. Native touch scrolling is preserved.
 The About section also includes a keyboard-accessible pause/resume control for its

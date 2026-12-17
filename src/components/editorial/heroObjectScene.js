@@ -10,7 +10,7 @@ import {
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createHeroObjects } from './heroObjectMeshes';
 
-export function createHeroObjectScene(host, onReady, onLost) {
+export function createHeroObjectScene(host, onReady, onLost, festive = false) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -45,7 +45,7 @@ export function createHeroObjectScene(host, onReady, onLost) {
     generator.dispose();
   };
   lightGlass();
-  const objects = createHeroObjects();
+  const objects = createHeroObjects(festive);
   objects.forEach(({ root }) => scene.add(root));
   const hero = host.closest('section');
   let width = 0,
@@ -197,13 +197,16 @@ export function createHeroObjectScene(host, onReady, onLost) {
     renderer.domElement.removeEventListener('webglcontextlost', contextLost);
     renderer.domElement.removeEventListener('webglcontextrestored', contextRestored);
     const geometries = new Set(),
-      materials = new Set();
+      materials = new Set(),
+      textures = new Set();
     scene.traverse((object) => {
       if (object.geometry) geometries.add(object.geometry);
       if (object.material) materials.add(object.material);
+      if (object.material?.map) textures.add(object.material.map);
     });
     geometries.forEach((geometry) => geometry.dispose());
     materials.forEach((material) => material.dispose());
+    textures.forEach((texture) => texture.dispose());
     environment.dispose();
     renderer.dispose();
     renderer.forceContextLoss();

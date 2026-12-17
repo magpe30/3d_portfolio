@@ -10,6 +10,8 @@ import {
   LineSegments,
   LineBasicMaterial,
 } from 'three';
+import { holidayStrands } from './holidayLightPaths';
+import { addHolidayLights } from './holidayLightMeshes';
 
 const opening = [
   [0.42, 1],
@@ -48,7 +50,7 @@ function glassPiece(geometry, material, outline) {
   return mesh;
 }
 
-export function createHeroObjects() {
+export function createHeroObjects(festive = false) {
   return [[opening], [slash, closing]].map((polygons, index) => {
     const root = new Group(),
       intact = new Group(),
@@ -92,6 +94,7 @@ export function createHeroObjects() {
       }
     }
     broken.visible = false;
+    if (festive) addHolidayLights({ intact, fragments }, holidayStrands[index]);
     return { root, intact, broken, fragments };
   });
 }

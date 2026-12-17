@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useDecember } from '../../utils/useDecember';
+import HolidayLights from './HolidayLights';
 
 export default function HeroObjects({ animate, onLoadProgress }) {
   const hostRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const festive = useDecember();
   useEffect(() => {
     if (!animate) {
       onLoadProgress(1);
@@ -38,6 +41,7 @@ export default function HeroObjects({ animate, onLoadProgress }) {
             });
           },
           fallback,
+          festive,
         );
       })
       .catch(fallback);
@@ -48,16 +52,18 @@ export default function HeroObjects({ animate, onLoadProgress }) {
       dispose?.();
       setReady(false);
     };
-  }, [animate, onLoadProgress]);
+  }, [animate, onLoadProgress, festive]);
   return (
     <div
       ref={hostRef}
       className="hero-objects"
       data-renderer={ready && animate ? 'webgl' : 'static'}
+      data-season={festive ? 'december' : 'regular'}
       aria-hidden="true"
     >
       <div className="hero-object-fallback">
         <svg className="hero-object hero-object--opening" viewBox="0 0 120 140">
+          {festive && <HolidayLights object={0} front={false} />}
           <defs>
             <linearGradient id="code-glass-blue" x1="0" y1="0" x2="1" y2="1">
               <stop stopColor="#ffffff" stopOpacity=".85" />
@@ -79,8 +85,10 @@ export default function HeroObjects({ animate, onLoadProgress }) {
             strokeWidth="3"
             opacity=".8"
           />
+          {festive && <HolidayLights object={0} front />}
         </svg>
         <svg className="hero-object hero-object--closing" viewBox="0 0 190 140">
+          {festive && <HolidayLights object={1} front={false} />}
           <defs>
             <linearGradient id="code-glass-pink" x1="0" y1="0" x2="1" y2="1">
               <stop stopColor="#fff" stopOpacity=".8" />
@@ -102,6 +110,7 @@ export default function HeroObjects({ animate, onLoadProgress }) {
             strokeWidth="3"
             opacity=".8"
           />
+          {festive && <HolidayLights object={1} front />}
         </svg>
       </div>
     </div>
