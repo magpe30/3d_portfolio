@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { useMotionPreference } from './utils/useMotionPreference';
 import { useSmoothScroll } from './utils/useSmoothScroll';
@@ -12,24 +13,27 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import CaseStudy from './components/CaseStudy';
+import { getPageMetadata } from './constants/seo';
+import VisitorAnalytics from './components/VisitorAnalytics';
 
-export default function App() {
+export default function App({ pathname = window.location.pathname }) {
   const reducedMotion = useMotionPreference();
   const animate = !reducedMotion;
-  const slug = window.location.pathname.replace(/\/$/, '').split('/work/')[1];
+  const path = pathname.replace(/\/$/, '') || '/';
+  const slug = path.startsWith('/work/') ? path.slice('/work/'.length) : undefined;
   const isCase = ['ride-sd', 'fluent'].includes(slug);
   const intro = useIntroLoading(
-    !isCase && (!window.location.hash || window.location.hash === '#home'),
+    typeof window !== 'undefined' &&
+      !isCase &&
+      (!window.location.hash || window.location.hash === '#home'),
   );
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   useSmoothScroll(animate && !intro.loading);
   useInitialAnchor();
   useEffect(() => {
-    document.title = isCase
-      ? `${slug === 'ride-sd' ? 'RIDE SD' : 'Fluent'} — Magda Pelka`
-      : 'Magda Pelka — Creative Engineer';
-  }, [slug, isCase]);
+    document.title = getPageMetadata(path).title;
+  }, [path]);
   return (
     <MotionConfig reducedMotion={animate ? 'never' : 'always'}>
       <div className="portfolio" data-motion={animate ? 'on' : 'off'} data-loading={intro.loading}>
@@ -69,6 +73,9 @@ export default function App() {
           )}
         </div>
       </div>
+      <VisitorAnalytics />
     </MotionConfig>
   );
 }
+
+App.propTypes = { pathname: PropTypes.string };

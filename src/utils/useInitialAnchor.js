@@ -1,9 +1,11 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // On a fresh document navigation the browser may resolve the fragment before
 // React has mounted its destination. Restore it once the layout exists.
 export function useInitialAnchor() {
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (!window.location.hash) return undefined;
     let id;
     try {

@@ -10,7 +10,9 @@ export default function ProjectMedia({ image, video, title, caption, animate }) 
   const videoRef = useRef(null);
   const reducedMotion = !animate;
   const [visible, setVisible] = useState(false);
-  const [pageVisible, setPageVisible] = useState(!document.hidden);
+  const [pageVisible, setPageVisible] = useState(
+    () => typeof document === 'undefined' || !document.hidden,
+  );
   const [playback, setPlayback] = useState(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);

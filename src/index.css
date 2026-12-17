@@ -2,7 +2,7 @@
   --paper: #e9e8e3;
   --ink: #171717;
   --accent: #243aca;
-  --muted: #5c5c58;
+  --muted: #53534f;
   --line: #17171730;
   --font-sans: 'Manrope Variable', Arial, Helvetica, sans-serif;
   --gutter: clamp(24px, 3.2vw, 64px);
@@ -808,6 +808,17 @@ em {
   max-width: 1120px;
   margin-inline: auto;
 }
+.illustration-controls {
+  max-width: 1120px;
+  margin: 0 auto 16px;
+}
+.illustration-controls button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  font-size: 14px;
+}
 .discipline-stage {
   display: grid;
   gap: 24px;
@@ -899,12 +910,8 @@ em {
 }
 /* Case studies */
 .case-hero {
-  background: #e5ee8d;
   padding-top: 36px;
   padding-bottom: 60px;
-}
-.case-page--fluent .case-hero {
-  background: #eac5e4;
 }
 .case-kicker {
   margin: 64px 0 28px;
@@ -933,10 +940,6 @@ em {
 .case-feature {
   padding-top: 48px;
   padding-bottom: 48px;
-  background: #c4d2e7;
-}
-.case-page--fluent .case-feature {
-  background: #d2a9cb;
 }
 .case-feature > img {
   width: 100%;
@@ -1021,7 +1024,7 @@ em {
 .story-row p,
 .fluent-feedback p {
   max-width: 740px;
-  color: #5b5e54;
+  color: var(--muted);
 }
 .story-row p + p,
 .fluent-feedback p + p {
@@ -1104,12 +1107,6 @@ em {
 }
 .case-source {
   margin-top: 36px;
-}
-.case-next {
-  background: #eac5e4;
-}
-.case-page--fluent .case-next {
-  background: #e5ee8d;
 }
 .case-next > a:not(.text-link) {
   display: flex;

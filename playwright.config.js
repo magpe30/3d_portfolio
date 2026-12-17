@@ -15,5 +15,6 @@ export default defineConfig({
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: false,
     timeout: 60000,
+    env: { VITE_SITE_URL: 'https://portfolio.example', VITE_ENABLE_ANALYTICS: 'false' },
   },
 });

@@ -28,6 +28,7 @@ playwright-report
 # Local environment files and private keys
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.p12

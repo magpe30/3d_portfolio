@@ -91,22 +91,26 @@ export default function ExperienceRow({ job, index, animate }) {
           <ArrowIcon />
         </span>
       </a>
-      {createPortal(
-        <motion.div
-          className="company-cursor"
-          aria-hidden="true"
-          style={{ x: springX, y: springY, width: FOLLOWER_WIDTH, height: FOLLOWER_HEIGHT }}
-          initial={false}
-          animate={{ opacity: following && animate ? 1 : 0, scale: following && animate ? 1 : 0.9 }}
-          transition={{ duration: animate ? 0.22 : 0, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <span>Visit company website</span>
-          <span aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </motion.div>,
-        document.body,
-      )}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <motion.div
+            className="company-cursor"
+            aria-hidden="true"
+            style={{ x: springX, y: springY, width: FOLLOWER_WIDTH, height: FOLLOWER_HEIGHT }}
+            initial={false}
+            animate={{
+              opacity: following && animate ? 1 : 0,
+              scale: following && animate ? 1 : 0.9,
+            }}
+            transition={{ duration: animate ? 0.22 : 0, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span>Visit company website</span>
+            <span aria-hidden="true">
+              <ArrowIcon />
+            </span>
+          </motion.div>,
+          document.body,
+        )}
     </article>
   );
 }

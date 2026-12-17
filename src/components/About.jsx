@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useState } from 'react';
 import HeadingReveal from './editorial/HeadingReveal';
 import AsciiSculpture from './editorial/AsciiSculpture';
 import ColorSection from './editorial/ColorSection';
@@ -35,6 +36,7 @@ const disciplines = [
 ];
 
 export default function About({ animate }) {
+  const [paused, setPaused] = useState(false);
   return (
     <ColorSection
       animate={animate}
@@ -64,6 +66,13 @@ export default function About({ animate }) {
           </p>
         </div>
       </div>
+      {animate && (
+        <div className="illustration-controls">
+          <button type="button" onClick={() => setPaused((value) => !value)}>
+            {paused ? 'Resume illustrations' : 'Pause illustrations'}
+          </button>
+        </div>
+      )}
       <DisciplineStack animate={animate}>
         {disciplines.map((discipline, index) => (
           <article
@@ -83,7 +92,11 @@ export default function About({ animate }) {
               <p className="discipline-tools micro">{discipline.tools}</p>
             </div>
             <div className="discipline-art">
-              <AsciiSculpture animate={animate} shape={discipline.shape} color={discipline.color} />
+              <AsciiSculpture
+                animate={animate && !paused}
+                shape={discipline.shape}
+                color={discipline.color}
+              />
             </div>
           </article>
         ))}

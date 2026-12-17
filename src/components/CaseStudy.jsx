@@ -5,13 +5,22 @@ import HeadingReveal from './editorial/HeadingReveal';
 import Reveal from './editorial/Reveal';
 import CaseDisclosure from './CaseDisclosure';
 import ProjectMedia from './ProjectMedia';
+import ColorSection from './editorial/ColorSection';
 
 export default function CaseStudy({ slug, animate }) {
   const ride = slug === 'ride-sd';
   const project = projects.find((project) => project.id === slug);
+  const heroColor = ride ? '#e5ee8d' : '#eac5e4';
+  const nextColor = ride ? '#eac5e4' : '#e5ee8d';
   return (
     <main id="case-main" tabIndex={-1} className={`case-page case-page--${slug}`}>
-      <section className="case-hero section-pad" aria-labelledby="case-heading">
+      <ColorSection
+        animate={animate}
+        from="#e9e8e3"
+        to={heroColor}
+        className="case-hero section-pad"
+        aria-labelledby="case-heading"
+      >
         <a href="/#projects" className="text-link">
           <ArrowIcon direction="left" /> All selected work
         </a>
@@ -50,8 +59,14 @@ export default function CaseStudy({ slug, animate }) {
             </div>
           </dl>
         </div>
-      </section>
-      <div className="case-feature section-pad">
+      </ColorSection>
+      <ColorSection
+        as="div"
+        animate={animate}
+        from={heroColor}
+        to="#bfd0ed"
+        className="case-feature section-pad"
+      >
         {ride ? (
           <ProjectMedia
             image={portfolio.rideImage}
@@ -68,9 +83,17 @@ export default function CaseStudy({ slug, animate }) {
             alt="Fluent’s preparation screen invites a learner to describe a conversation to practice."
           />
         )}
-      </div>
-      {ride ? <RideStory animate={animate} /> : <FluentStory animate={animate} />}
-      <section className="case-next section-pad" aria-label="Next project">
+      </ColorSection>
+      <ColorSection as="div" animate={animate} from="#bfd0ed" to="#e9e8e3">
+        {ride ? <RideStory animate={animate} /> : <FluentStory animate={animate} />}
+      </ColorSection>
+      <ColorSection
+        animate={animate}
+        from="#e9e8e3"
+        to={nextColor}
+        className="case-next section-pad"
+        aria-label="Next project"
+      >
         <p className="micro">Keep exploring</p>
         <a href={`/work/${ride ? 'fluent' : 'ride-sd'}`}>
           {ride ? 'Fluent' : 'RIDE SD'}{' '}
@@ -84,7 +107,7 @@ export default function CaseStudy({ slug, animate }) {
             <ArrowIcon />
           </span>
         </a>
-      </section>
+      </ColorSection>
     </main>
   );
 }
